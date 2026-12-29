@@ -203,7 +203,7 @@
           <div class="card-head"><div><div class="card-title"> Checklist</div><div class="card-sub">Explore these features to see how the UI works</div></div></div>
           <div class="card-body">
             <div class="setting-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">1</div><div><div class="setting-title">Connect a Provider</div><div class="setting-desc">See how provider linking looks</div></div></div><button class="btn" data-nav="connect">Explore →</button></div>
-            <div class="setting-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">2</div><div><div class="setting-title">Validate Sandbox Form</div><div class="setting-desc">Test the card number detection</div></div></div><button class="btn" data-nav="processing">Explore →</button></div>
+            <div class="setting-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">2</div><div><div class="setting-title">Validate Form</div><div class="setting-desc">Test the card number detection</div></div></div><button class="btn" data-nav="processing">Explore →</button></div>
             <div class="setting-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">3</div><div><div class="setting-title">Create a Payment Link</div><div class="setting-desc">Generate a shareable link</div></div></div><button class="btn" data-nav="links">Explore →</button></div>
             <div class="setting-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">4</div><div><div class="setting-title">View Security Settings</div><div class="setting-desc">Review the security dashboard</div></div></div><button class="btn" data-nav="security">Explore →</button></div>
           </div>
@@ -215,11 +215,11 @@
       <div class="page" id="page-processing">
         <div class="page-head"><div><div class="page-title">Form Validation </div><div class="page-sub">Test card number detection. No real data is processed.</div></div></div>
         <div class="grid-2">
-          <div class="card"><div class="card-head"><div><div class="card-title">Sandbox Validation Form</div><div class="card-sub">Enter mock card details</div></div></div><div class="card-body">
+          <div class="card"><div class="card-head"><div><div class="card-title"> Validation Form</div><div class="card-sub">Enter mock card details</div></div></div><div class="card-body">
             <div class="field"><label>Card Number</label><input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19" /><div class="hint">4242… Visa · 5633… MC · 3782… Amex · 6011… Discover</div><div class="network-detected" id="networkDetected" style="display:none"><span id="networkChip"></span><span id="networkName"></span></div></div>
             <div class="form-row"><div class="field"><label>Expiry</label><input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" /></div><div class="field"><label>CVC</label><input type="text" id="cardCvc" placeholder="123" maxlength="4" /></div></div>
             <div class="form-row"><div class="field"><label>Cardholder Name</label><input type="text" id="cardName" placeholder="JANE DOE" /></div><div class="field"><label>Amount (USD)</label><input type="text" id="payAmount" value="49.99" /></div></div>
-            <button class="btn btn-blue" id="processBtn" style="width:100%;justify-content:center;padding:11px">Validate Sandbox Form</button>
+            <button class="btn btn-blue" id="processBtn" style="width:100%;justify-content:center;padding:11px">Validate Form</button>
           </div></div>
           <div class="card"><div class="card-head"><div><div class="card-title">Card Preview</div><div class="card-sub">Live visual preview</div></div></div><div class="card-body" style="display:grid;place-items:center">
             <div class="pay-card"><div class="pay-card-top"><div class="pay-card-chip"></div><div class="pay-card-brand" id="previewBrand">CARD</div></div><div class="pay-card-number" id="previewNumber">•••• •••• •••• ••••</div><div class="pay-card-bottom"><div>Cardholder<strong id="previewName">YOUR NAME</strong></div><div>Expires<strong id="previewExpiry">MM/YY</strong></div></div></div>
@@ -343,8 +343,8 @@
 <script>
   const state = {
     testTx: [
-      {id:'tx_001',card:'•••• 4242',brand:'visa',brandName:'Visa',amount:25.00,status:'success',date:'Dec 28, 15:30'},
-      {id:'tx_002',card:'•••• 5555',brand:'mc',brandName:'Mastercard',amount:49.99,status:'success',date:'Dec 28, 16:45'}
+      {id:'tx_001',card:'•••• 4242',brand:'visa',brandName:'Visa',amount:25.00,status:'success',date:'Dec 29, 09:30'},
+      {id:'tx_002',card:'•••• 5642',brand:'mc',brandName:'Mastercard',amount:49.99,status:'success',date:'Dec 29, 10:45'}
     ],
     allTx: [],
     links: [],
