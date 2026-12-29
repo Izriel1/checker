@@ -1,652 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Login — customerportal.pilotflyingj</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f2f5;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* ── PAGE CONTAINERS ── */
-        .page {
-            display: none;
-            width: 100%;
-            min-height: 100vh;
-        }
-
-        .page.active {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* ══════════════════════════════
-           PAGE 1 — LOGIN FORM
-        ══════════════════════════════ */
-        #loginPage {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .login-card {
-            background: #fff;
-            border-radius: 16px;
-            padding: 48px 40px;
-            width: 420px;
-            max-width: 90%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-
-        .login-card .logo {
-            text-align: center;
-            margin-bottom: 8px;
-        }
-
-        .login-card .logo svg {
-            width: 56px;
-            height: 56px;
-        }
-
-        .login-card h2 {
-            text-align: center;
-            color: #1a1a2e;
-            font-size: 22px;
-            margin-bottom: 4px;
-        }
-
-        .login-card .subtitle {
-            text-align: center;
-            color: #888;
-            font-size: 13px;
-            margin-bottom: 32px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #444;
-            margin-bottom: 6px;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 15px;
-            color: #333;
-            transition: border-color 0.2s;
-            outline: none;
-        }
-
-        .form-group input:focus {
-            border-color: #667eea;
-        }
-
-        .form-group input[readonly] {
-            background: #f8f9fa;
-            color: #555;
-            cursor: not-allowed;
-        }
-
-        .form-group input.error {
-            border-color: #e74c3c;
-            animation: shake 0.4s ease;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-8px); }
-            40% { transform: translateX(8px); }
-            60% { transform: translateX(-6px); }
-            80% { transform: translateX(6px); }
-        }
-
-        .error-msg {
-            color: #e74c3c;
-            font-size: 12px;
-            margin-top: 6px;
-            display: none;
-            font-weight: 600;
-        }
-
-        .error-msg.show {
-            display: block;
-        }
-
-        .btn-login {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s;
-            margin-top: 8px;
-        }
-
-        .btn-login:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(102,126,234,0.4);
-        }
-
-        .btn-login:active {
-            transform: translateY(0);
-        }
-
-        .login-footer {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 12px;
-            color: #aaa;
-        }
-
-        .hash-hint {
-            text-align: center;
-            margin-top: 12px;
-            font-size: 11px;
-            color: #bbb;
-            font-family: 'Courier New', monospace;
-            letter-spacing: 0.5px;
-        }
-
-        /* ════════════════════════════
-           PAGE 2 — PITCH / DESCRIPTION
-        ══════════════════════════════ */
-        #pitchPage {
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            flex-direction: column;
-            padding: 40px 20px;
-        }
-
-        .pitch-container {
-            max-width: 720px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .pitch-container .badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.1);
-            color: #a78bfa;
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 24px;
-            border: 1px solid rgba(167,139,250,0.3);
-        }
-
-        .pitch-container h1 {
-            color: #fff;
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            line-height: 1.2;
-        }
-
-        .pitch-container h1 span {
-            background: linear-gradient(90deg, #a78bfa, #667eea);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .pitch-container p {
-            color: #b0b0c8;
-            font-size: 16px;
-            line-height: 1.7;
-            margin-bottom: 32px;
-        }
-
-        .pitch-features {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            text-align: left;
-            margin-bottom: 40px;
-        }
-
-        .pitch-feature {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 12px;
-            padding: 20px;
-        }
-
-        .pitch-feature .icon {
-            font-size: 24px;
-            margin-bottom: 8px;
-        }
-
-        .pitch-feature h3 {
-            color: #fff;
-            font-size: 15px;
-            margin-bottom: 4px;
-        }
-
-        .pitch-feature p {
-            color: #8888a8;
-            font-size: 13px;
-            margin-bottom: 0;
-            line-height: 1.5;
-        }
-
-        .btn-access {
-            display: inline-block;
-            padding: 16px 48px;
-            background: linear-gradient(135deg, #a78bfa, #667eea);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            font-size: 17px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s;
-            text-decoration: none;
-        }
-
-        .btn-access:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(167,139,250,0.4);
-        }
-
-        .pitch-note {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #666;
-        }
-
-        /* ══════════════════════════════
-           PAGE 3 — BLOCKED / UNABLE TO ACCESS
-        ══════════════════════════════ */
-        #blockedPage {
-            background: #ffffff;
-            flex-direction: column;
-            padding: 0;
-        }
-
-        .blocked-wrapper {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 60px 40px;
-        }
-
-        .blocked-wrapper h1 {
-            font-size: 32px;
-            font-weight: 300;
-            color: #333;
-            margin-bottom: 12px;
-        }
-
-        .blocked-wrapper .blocked-sub {
-            font-size: 15px;
-            color: #666;
-            margin-bottom: 48px;
-            line-height: 1.6;
-        }
-
-        .blocked-visual {
-            background: #f5f5f5;
-            border-radius: 12px;
-            padding: 40px;
-            margin-bottom: 48px;
-            border: 1px solid #e0e0e0;
-        }
-
-        .browser-bar {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .browser-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .browser-dot.red { background: #ff5f57; }
-        .browser-dot.yellow { background: #ffbd2e; }
-        .browser-dot.green { background: #28c840; }
-
-        .blocked-x {
-            width: 80px;
-            height: 80px;
-            background: #c0392b;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 24px;
-        }
-
-        .blocked-x::after {
-            content: '✕';
-            color: #fff;
-            font-size: 40px;
-            font-weight: 700;
-        }
-
-        .blocked-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .blocked-col h3 {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 12px;
-        }
-
-        .blocked-col p {
-            font-size: 13px;
-            color: #777;
-            line-height: 1.7;
-        }
-
-        .blocked-col a {
-            color: #667eea;
-            text-decoration: none;
-        }
-
-        .blocked-col a:hover {
-            text-decoration: underline;
-        }
-
-        /* ─ LOADING OVERLAY ── */
-        .loading-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(255,255,255,0.95);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-        }
-
-        .loading-overlay.active {
-            display: flex;
-        }
-
-        .spinner {
-            width: 48px;
-            height: 48px;
-            border: 4px solid #e0e0e0;
-            border-top-color: #667eea;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin-bottom: 16px;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .loading-overlay p {
-            color: #666;
-            font-size: 15px;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meridian Pay — Demo Setup Console</title>
+<style>
+  :root {
+    --navy:#0a2540; --navy2:#12305c; --blue:#0066ff; --blue-soft:#e8f0fe;
+    --bg:#fff; --bg-soft:#f6f8fb; --border:#e4e9f0; --text:#0a2540;
+    --muted:#5a6c7d; --muted2:#8696a8; --success:#00a854; --success-soft:#e6f7ee;
+    --warning:#f5a623; --warning-soft:#fef4e1;
+    --shadow:0 1px 3px rgba(10,37,64,.06), 0 4px 12px rgba(10,37,64,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--bg-soft);color:var(--text);font-size:14px;line-height:1.5}
+  .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  .sidebar{background:var(--navy);color:#cbd5e1;padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+  .brand-logo{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#0066ff,#4d94ff);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+  .brand-name{color:#fff;font-weight:700;font-size:14px}
+  .brand-sub{font-size:10.5px;color:#8aa0bd}
+  .nav-title{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#6b7c94;padding:12px 12px 5px}
+  .nav-item{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:7px;cursor:pointer;color:#cbd5e1;font-weight:500;font-size:13px;transition:background .15s}
+  .nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav-item.active{background:linear-gradient(90deg,rgba(0,102,255,.25),rgba(0,102,255,.05));color:#fff;box-shadow:inset 0 0 0 1px rgba(0,102,255,.35)}
+  .nav-item svg{width:16px;height:16px;flex-shrink:0}
+  .sidebar-footer{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
+  .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4d94ff,#0066ff);display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+  .user-name{color:#fff;font-size:12.5px;font-weight:600}
+  .user-role{color:#8aa0bd;font-size:10.5px}
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+  .search{flex:1;max-width:420px;position:relative}
+  .search input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--border);border-radius:7px;background:var(--bg-soft);font-size:13px;outline:none;font-family:inherit}
+  .search input:focus{border-color:var(--blue);background:#fff}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted2)}
+  .topbar-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .env-pill{padding:5px 11px;background:var(--warning-soft);color:#a06a00;border-radius:16px;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+  .env-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--warning)}
+  .icon-btn{width:34px;height:34px;border-radius:7px;border:1px solid var(--border);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+  .icon-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .icon-btn svg{width:16px;height:16px}
+  .content{padding:24px}
+  .page{display:none}
+  .page.active{display:block;animation:fade .2s}
+  @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+  .page-title{font-size:21px;font-weight:700;letter-spacing:-.2px}
+  .page-sub{color:var(--muted);font-size:13px;margin-top:3px}
+  .btn{padding:8px 14px;border-radius:7px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:600;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit;transition:all .15s}
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn-primary:hover{background:var(--navy2);color:#fff}
+  .btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .btn-blue:hover{background:#0052cc;color:#fff}
+  .btn svg{width:13px;height:13px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+  .card-head{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card-title{font-size:14px;font-weight:700}
+  .card-sub{color:var(--muted);font-size:11.5px;margin-top:2px}
+  .card-body{padding:18px}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .stat-label{color:var(--muted);font-size:11.5px;font-weight:500}
+  .stat-value{font-size:24px;font-weight:700;margin-top:4px;letter-spacing:-.4px}
+  .stat-trend{margin-top:6px;font-size:11.5px;color:var(--muted)}
+  .grid-2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted2);font-weight:600;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--bg-soft)}
+  td{padding:12px 18px;border-bottom:1px solid var(--border);font-size:13px}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafbfd}
+  .mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px}
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:10px;font-size:10.5px;font-weight:600}
+  .badge::before{content:'';width:5px;height:5px;border-radius:50%}
+  .badge-success{background:var(--success-soft);color:#006638}
+  .badge-success::before{background:var(--success)}
+  .badge-pending{background:var(--warning-soft);color:#8a5a00}
+  .badge-pending::before{background:var(--warning)}
+  .card-brand{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:12.5px}
+  .brand-chip{width:28px;height:18px;border-radius:3px;display:grid;place-items:center;font-size:8px;font-weight:800;color:#fff;letter-spacing:.3px}
+  .brand-visa{background:#1a1f71}
+  .brand-mc{background:linear-gradient(90deg,#eb001b 50%,#f79e1b 50%)}
+  .brand-amex{background:#006fcf}
+  .brand-disc{background:#ff6000}
+  .brand-other{background:#5a6c7d}
+  .pay-card{background:linear-gradient(135deg,#0a2540,#12305c);color:#fff;border-radius:14px;padding:22px;aspect-ratio:1.586/1;max-width:360px;width:100%;position:relative;overflow:hidden;box-shadow:0 12px 32px rgba(10,37,64,.15)}
+  .pay-card::before{content:'';position:absolute;top:-50%;right:-20%;width:280px;height:280px;background:radial-gradient(circle,rgba(0,102,255,.3),transparent 70%);border-radius:50%}
+  .pay-card-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+  .pay-card-chip{width:36px;height:26px;background:linear-gradient(135deg,#e6c878,#b8943e);border-radius:4px}
+  .pay-card-brand{font-size:18px;font-weight:800;letter-spacing:.5px}
+  .pay-card-number{font-family:"SF Mono",Menlo,monospace;font-size:18px;letter-spacing:2px;margin-top:28px;position:relative;z-index:1;word-break:break-all}
+  .pay-card-bottom{display:flex;justify-content:space-between;margin-top:18px;position:relative;z-index:1;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#cbd5e1}
+  .pay-card-bottom strong{display:block;color:#fff;font-size:13px;margin-top:3px;letter-spacing:.5px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:11.5px;font-weight:600;margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:7px;font-size:13px;color:var(--text);background:#fff;outline:none;font-family:inherit}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,255,.1)}
+  .field .hint{font-size:10.5px;color:var(--muted);margin-top:4px}
+  .network-detected{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;background:var(--blue-soft);color:var(--blue);border-radius:16px;font-size:11px;font-weight:600;margin-top:7px}
+  .toggle{position:relative;width:36px;height:20px;background:#d0d7e0;border-radius:10px;cursor:pointer;transition:background .2s;flex-shrink:0}
+  .toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .toggle.on{background:var(--blue)}
+  .toggle.on::after{transform:translateX(16px)}
+  .setting-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);gap:14px}
+  .setting-row:last-child{border-bottom:none}
+  .setting-title{font-weight:600;font-size:13px}
+  .setting-desc{color:var(--muted);font-size:11.5px;margin-top:1px}
+  .empty-state{text-align:center;padding:50px 20px;color:var(--muted)}
+  .empty-state svg{width:52px;height:52px;margin-bottom:12px;opacity:.3}
+  .empty-state-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px}
+  .provider-card{padding:14px;background:var(--bg-soft);border:1px solid var(--border);border-radius:9px;margin-bottom:10px;cursor:pointer;transition:all .15s}
+  .provider-card:hover{border-color:var(--blue);box-shadow:0 4px 12px rgba(10,37,64,.06)}
+  .provider-card.connected{border-color:var(--success);background:var(--success-soft)}
+  .provider-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .provider-logo{width:36px;height:36px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
+  .provider-name{font-weight:700;font-size:13px}
+  .provider-desc{color:var(--muted);font-size:11.5px}
+  .provider-networks{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+  .network-tag{padding:2px 7px;background:#fff;border:1px solid var(--border);border-radius:5px;font-size:10px;font-weight:600}
+  .modal{display:none;position:fixed;inset:0;background:rgba(10,37,64,.5);z-index:1000;align-items:center;justify-content:center}
+  .modal.show{display:flex}
+  .modal-content{background:#fff;border-radius:14px;padding:28px;max-width:460px;width:90%;box-shadow:0 20px 60px rgba(10,37,64,.2)}
+  .modal-title{font-size:18px;font-weight:700;margin-bottom:6px}
+  .modal-sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+  .link-box{background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:8px;margin-top:8px}
+  .link-box input{flex:1;border:none;background:transparent;font-family:"SF Mono",Menlo,monospace;font-size:12px;outline:none}
+  .sec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .sec-item{padding:14px;background:var(--bg-soft);border:1px solid var(--border);border-radius:9px}
+  .sec-title{font-weight:700;font-size:13px}
+  .sec-desc{color:var(--muted);font-size:11px;margin-top:2px}
+  .sec-status{margin-top:5px;font-size:11px;font-weight:600;color:var(--success)}
+  .sec-status.warn{color:var(--warning)}
+  .toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:9px;box-shadow:0 8px 24px rgba(10,37,64,.2);font-size:12.5px;font-weight:600;z-index:2000;opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateY(0)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spinner{display:inline-block;width:13px;height:13px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
+  .menu-toggle{display:none}
+  @media(max-width:960px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:fixed;left:-260px;width:240px;transition:left .25s;z-index:100}
+    .sidebar.open{left:0}
+    .menu-toggle{display:grid}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .grid-2,.sec-grid{grid-template-columns:1fr}
+    .content{padding:16px}
+    .form-row{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){
+    .stat-grid{grid-template-columns:1fr}
+    .topbar{padding:10px 14px}
+    .env-pill{display:none}
+  }
+</style>
 </head>
 <body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">M</div>
+      <div><div class="brand-name">Meridian Pay</div><div class="brand-sub">Demo Setup Console</div></div>
+    </div>
+    <div class="nav-title">Setup</div>
+    <div class="nav-item active" data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Getting Started</div>
+    <div class="nav-item" data-page="processing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Form Validation</div>
+    <div class="nav-item" data-page="nfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12a9 9 0 0 1 14 0"/><path d="M8 12a5 5 0 0 1 8 0"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>NFC Setup</div>
+    <div class="nav-item" data-page="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Payment Links</div>
+    <div class="nav-item" data-page="connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="4" y="9" width="16" height="6" rx="1"/></svg>Provider Connection</div>
+    <div class="nav-title">Manage</div>
+    <div class="nav-item" data-page="transactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg>Transactions</div>
+    <div class="nav-item" data-page="api"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>API & Webhooks</div>
+    <div class="nav-item" data-page="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>Security</div>
+    <div class="nav-item" data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m11-11h-6m-6 0H1m16.5-7.5l-4 4m-3 3l-4 4m0-11l4 4m3 3l4 4"/></svg>Settings</div>
+    <div class="sidebar-footer">
+      <div class="avatar">AR</div>
+      <div><div class="user-name">Alex Rivera</div><div class="user-role">Demo Merchant</div></div>
+    </div>
+  </aside>
 
-    <!-- ════════════════════════════════
-         PAGE 1: LOGIN FORM
-    ════════════════════════════════ -->
-    <div id="loginPage" class="page active">
-        <div class="login-card">
-            <div class="logo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                    <polyline points="22,4 12,13 2,4"/>
-                </svg>
-            </div>
-            <h2>Sign In to Your Portal</h2>
-            <p class="subtitle">customerportal.pilotflyingj — Secure Portal Access</p>
+  <div class="main">
+    <div class="topbar">
+      <button class="icon-btn menu-toggle" id="menuToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search demo guides..." /></div>
+      <div class="topbar-actions">
+        <div class="env-pill">Demo Mode</div>
+        <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg></button>
+      </div>
+    </div>
 
-            <form id="loginForm" onsubmit="return handleLogin(event)">
-                <div class="form-group">
-                    <label>Admin  Portal</label>
-                    <input
-                        type="ID"
-                        id="Input"
-                        value="customerportal.pilotflyingj"
-                        readonly
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label>Password (Hash Key)</label>
-                    <input
-                        type="password"
-                        id="passwordInput"
-                        placeholder="Enter hash password"
-                        required
-                        autocomplete="off"
-                    >
-                    <div class="error-msg" id="errorMsg">
-                        ✕ Invalid hash password. Access denied.
-                    </div>
-                </div>
-
-                <button type="submit" class="btn-login">
-                    Access Portal →
-                </button>
-            </form>
-
-            <p class="login-footer">
-                 Encryption Enabled — Secure Connection
-            </p>
-            <p class="hash-hint">SHA-256 Hash Authentication Required</p>
+    <div class="content">
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-head"><div><div class="page-title">Welcome to Meridian Pay Demo</div><div class="page-sub">This is a safe, local mockup. Follow the steps below to explore the interface.</div></div></div>
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-label">Setup Progress</div><div class="stat-value">0%</div><div class="stat-trend">Explore the demo steps</div></div>
+          <div class="stat"><div class="stat-label">Connected Providers</div><div class="stat-value">0</div><div class="stat-trend">None connected yet</div></div>
+          <div class="stat"><div class="stat-label">Demo Transactions</div><div class="stat-value">2</div><div class="stat-trend">Mock data added</div></div>
+          <div class="stat"><div class="stat-label">Payment Links</div><div class="stat-value">0</div><div class="stat-trend">Create your first</div></div>
         </div>
-    </div>
-
-    <!-- ════════════════════════════════
-         PAGE 2: PITCH / DESCRIPTION
-    ════════════════════════════════ -->
-    <div id="pitchPage" class="page">
-        <div class="pitch-container">
-            <div class="badge"> Premium Access Required</div>
-            <h1>Unlock Your <span>Secure Portal</span></h1>
-            <p>
-                Your account <strong>customerportal.pilotflyingj</strong> is protected with
-                enterprise-grade encryption. To proceed and access your Portal,
-                a verified pay-access subscription is required. This ensures your
-                communications remain private, secure, and protected from unauthorized access.
-            </p>
-
-            <div class="pitch-features">
-                <div class="pitch-feature">
-                    <div class="icon">🔒</div>
-                    <h3>End-to-End Encryption</h3>
-                    <p>All messages encrypted with AES-256 bit protection.</p>
-                </div>
-                <div class="pitch-feature">
-                    <div class="icon">🛡️</div>
-                    <h3>Threat Protection</h3>
-                    <p>Advanced firewall and anti-phishing layers active.</p>
-                </div>
-                <div class="pitch-feature">
-                    <div class="icon"></div>
-                    <h3>Priority Access</h3>
-                    <p>Fast, reliable portalbox delivery with 99.9% uptime.</p>
-                </div>
-                <div class="pitch-feature">
-                    <div class="icon">📧</div>
-                    <h3>Secure Storage</h3>
-                    <p>Encrypted cloud storage for all your data.</p>
-                </div>
-            </div>
-
-            <button class="btn-access" onclick="handleAccess()">
-                Proceed to Access →
-            </button>
-            <p class="pitch-note">By proceeding you agree to the terms of service and pay-access policy.</p>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><div><div class="card-title">Demo Checklist</div><div class="card-sub">Explore these features to see how the UI works</div></div></div>
+          <div class="card-body">
+            <div class="setting-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">1</div><div><div class="setting-title">Connect a Provider</div><div class="setting-desc">See how provider linking looks</div></div></div><button class="btn" data-nav="connect">Explore →</button></div>
+            <div class="setting-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">2</div><div><div class="setting-title">Validate Sandbox Form</div><div class="setting-desc">Test the card number detection</div></div></div><button class="btn" data-nav="processing">Explore →</button></div>
+            <div class="setting-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">3</div><div><div class="setting-title">Create a Payment Link</div><div class="setting-desc">Generate a mock shareable link</div></div></div><button class="btn" data-nav="links">Explore →</button></div>
+            <div class="setting-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">4</div><div><div class="setting-title">View Security Settings</div><div class="setting-desc">Review the security dashboard</div></div></div><button class="btn" data-nav="security">Explore →</button></div>
+          </div>
         </div>
-    </div>
+        <div class="card"><div class="card-head"><div><div class="card-title">Recent Demo Transactions</div><div class="card-sub">Mock activity data</div></div></div><table><thead><tr><th>Transaction ID</th><th>Card</th><th>Network</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="testTx"></tbody></table></div>
+      </div>
 
-    <!-- ════════════════════════════════
-         PAGE 3: BLOCKED / UNABLE TO ACCESS
-    ════════════════════════════════ -->
-    <div id="blockedPage" class="page">
-        <div class="blocked-wrapper">
-            <h1>Sorry, you have been blocked</h1>
-            <p class="blocked-sub">
-                You are unable to access customerportal.pilotflyingj &lt;&lt;&lt;&gt;&gt;&gt;
-                Encryption Enabled!!!!!
-            </p>
-
-            <div class="blocked-visual">
-                <div class="browser-bar">
-                    <div class="browser-dot red"></div>
-                    <div class="browser-dot yellow"></div>
-                    <div class="browser-dot green"></div>
-                </div>
-
-                <div class="blocked-x"></div>
-
-                <div class="blocked-columns">
-                    <div class="blocked-col">
-                        <h3>Why have I been blocked?</h3>
-                        <p>
-                            This website is using a security service to protect itself
-                            from online attacks. The action you just performed triggered
-                            the security solution. There are several actions that could
-                            trigger this block including submitting a certain word or
-                            phrase, a SQL command or malformed data.
-                        </p>
-                    </div>
-                    <div class="blocked-col">
-                        <h3>What can I do to resolve this?</h3>
-                        <p>
-                            You can email the site owner to let them know you were blocked.
-                            Please include what you were doing when this page came up and
-                            the Cloudflare Ray ID found at the bottom of this page.
-                        </p>
-                    </div>
-                </div>
-            </div>
+      <!-- PROCESSING -->
+      <div class="page" id="page-processing">
+        <div class="page-head"><div><div class="page-title">Form Validation Demo</div><div class="page-sub">Test card number detection. No real data is processed.</div></div></div>
+        <div class="grid-2">
+          <div class="card"><div class="card-head"><div><div class="card-title">Sandbox Validation Form</div><div class="card-sub">Enter mock card details</div></div></div><div class="card-body">
+            <div class="field"><label>Card Number</label><input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19" /><div class="hint">4242… Visa · 5555… MC · 3782… Amex · 6011… Discover</div><div class="network-detected" id="networkDetected" style="display:none"><span id="networkChip"></span><span id="networkName"></span></div></div>
+            <div class="form-row"><div class="field"><label>Expiry</label><input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" /></div><div class="field"><label>CVC</label><input type="text" id="cardCvc" placeholder="123" maxlength="4" /></div></div>
+            <div class="form-row"><div class="field"><label>Cardholder Name</label><input type="text" id="cardName" placeholder="JANE DOE" /></div><div class="field"><label>Amount (USD)</label><input type="text" id="payAmount" value="49.99" /></div></div>
+            <button class="btn btn-blue" id="processBtn" style="width:100%;justify-content:center;padding:11px">Validate Sandbox Form</button>
+          </div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Card Preview</div><div class="card-sub">Live visual preview</div></div></div><div class="card-body" style="display:grid;place-items:center">
+            <div class="pay-card"><div class="pay-card-top"><div class="pay-card-chip"></div><div class="pay-card-brand" id="previewBrand">CARD</div></div><div class="pay-card-number" id="previewNumber">•••• •••• •••• ••••</div><div class="pay-card-bottom"><div>Cardholder<strong id="previewName">YOUR NAME</strong></div><div>Expires<strong id="previewExpiry">MM/YY</strong></div></div></div>
+          </div></div>
         </div>
+      </div>
+
+      <!-- NFC -->
+      <div class="page" id="page-nfc">
+        <div class="page-head"><div><div class="page-title">NFC Contactless Setup</div><div class="page-sub">Configure tap-to-pay settings.</div></div></div>
+        <div class="card"><div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center">
+            <div>
+              <div style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px;background:var(--success-soft);color:#006638;border-radius:16px;font-size:12px;font-weight:600;margin-bottom:12px"><span style="width:7px;height:7px;border-radius:50%;background:var(--success)"></span>Terminal Ready</div>
+              <div class="setting-row"><div><div class="setting-title">Enable Contactless</div><div class="setting-desc">Accept tap-to-pay</div></div><div class="toggle on" data-toggle></div></div>
+              <div class="setting-row"><div><div class="setting-title">Apple Pay</div><div class="setting-desc">Accept Apple Pay</div></div><div class="toggle on" data-toggle></div></div>
+              <div class="setting-row"><div><div class="setting-title">Google Pay</div><div class="setting-desc">Accept Google Pay</div></div><div class="toggle on" data-toggle></div></div>
+              <div class="setting-row"><div><div class="setting-title">Samsung Pay</div><div class="setting-desc">Accept Samsung Pay</div></div><div class="toggle" data-toggle></div></div>
+              <div class="setting-row"><div><div class="setting-title">PIN-less Limit</div><div class="setting-desc">Skip PIN under amount</div></div><select class="btn" style="padding:5px 9px"><option>$100</option><option>$250</option><option>Always require</option></select></div>
+            </div>
+            <div style="background:linear-gradient(135deg,#f0f6ff,#e8f0fe);border-radius:14px;padding:40px;display:grid;place-items:center;min-height:280px">
+              <div style="position:relative;width:180px;height:180px">
+                <div style="position:absolute;inset:0;border:2px solid var(--blue);border-radius:50%;opacity:0;animation:pulse 2.5s ease-out infinite"></div>
+                <div style="position:absolute;inset:0;border:2px solid var(--blue);border-radius:50%;opacity:0;animation:pulse 2.5s ease-out infinite .8s"></div>
+                <div style="position:absolute;inset:0;border:2px solid var(--blue);border-radius:50%;opacity:0;animation:pulse 2.5s ease-out infinite 1.6s"></div>
+                <div style="position:absolute;inset:55px;background:var(--blue);border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 24px rgba(0,102,255,.4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="36" height="36"><path d="M5 12a9 9 0 0 1 14 0"/><path d="M8 12a5 5 0 0 1 8 0"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- LINKS -->
+      <div class="page" id="page-links">
+        <div class="page-head"><div><div class="page-title">Payment Links</div><div class="page-sub">Create mock shareable links.</div></div></div>
+        <div class="card" style="margin-bottom:16px"><div class="card-head"><div><div class="card-title">Create Payment Link</div><div class="card-sub">Configure link details</div></div></div><div class="card-body">
+          <div class="form-row"><div class="field"><label>Product / Service Name</label><input type="text" id="linkName" placeholder="Pro Subscription" /></div><div class="field"><label>Amount (USD)</label><input type="text" id="linkAmount" placeholder="29.99" /></div></div>
+          <div class="form-row"><div class="field"><label>Currency</label><select id="linkCurrency"><option>USD — US Dollar</option><option>EUR — Euro</option><option>GBP — British Pound</option></select></div><div class="field"><label>Expiry</label><select id="linkExpiry"><option>Never expires</option><option>24 hours</option><option>7 days</option><option>30 days</option></select></div></div>
+          <button class="btn btn-blue" id="createLinkBtn" style="width:100%;justify-content:center">Generate Demo Link</button>
+        </div></div>
+        <div class="card"><div class="card-head"><div><div class="card-title">Active Payment Links</div><div class="card-sub">Links you've created</div></div></div><div id="linksContainer"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><div class="empty-state-title">No payment links yet</div><div>Create your first payment link above.</div></div></div></div>
+      </div>
+
+      <!-- CONNECT -->
+      <div class="page" id="page-connect">
+        <div class="page-head"><div><div class="page-title">Provider Connection</div><div class="page-sub">Connect your payment provider.</div></div></div>
+        <div class="card"><div class="card-head"><div><div class="card-title">Available Providers</div><div class="card-sub">Select a processor to connect</div></div></div><div class="card-body" id="providersList"></div></div>
+      </div>
+
+      <!-- TRANSACTIONS -->
+      <div class="page" id="page-transactions">
+        <div class="page-head"><div><div class="page-title">Transactions</div><div class="page-sub">All demo transactions.</div></div></div>
+        <div class="card"><div class="card-head"><div><div class="card-title">All Transactions</div><div class="card-sub">Complete history</div></div></div><table><thead><tr><th>Transaction ID</th><th>Card</th><th>Network</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="allTx"></tbody></table></div>
+      </div>
+
+      <!-- API -->
+      <div class="page" id="page-api">
+        <div class="page-head"><div><div class="page-title">API & Webhooks</div><div class="page-sub">Manage demo keys and endpoints.</div></div></div>
+        <div class="card" style="margin-bottom:16px"><div class="card-head"><div><div class="card-title">Demo API Keys</div><div class="card-sub">Use these for local testing</div></div><button class="btn btn-blue" id="generateKeysBtn">Generate Demo Keys</button></div><div class="card-body" id="apiKeysContainer"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><div class="empty-state-title">No demo keys yet</div><div>Generate keys to start local testing.</div></div></div></div>
+        <div class="card"><div class="card-head"><div><div class="card-title">Webhook Endpoints</div><div class="card-sub">Real-time notifications</div></div><button class="btn">+ Add Endpoint</button></div><div class="card-body"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="empty-state-title">No webhooks configured</div><div>Add an endpoint to receive notifications.</div></div></div></div>
+      </div>
+
+      <!-- SECURITY -->
+      <div class="page" id="page-security">
+        <div class="page-head"><div><div class="page-title">Security</div><div class="page-sub">Configure security and compliance.</div></div></div>
+        <div class="card" style="margin-bottom:16px"><div class="card-head"><div><div class="card-title">Security Status</div><div class="card-sub">Your configuration</div></div></div><div class="card-body"><div class="sec-grid">
+          <div class="sec-item"><div class="sec-title">End-to-End Encryption</div><div class="sec-desc">TLS 1.3 for all data</div><div class="sec-status">✓ Active</div></div>
+          <div class="sec-item"><div class="sec-title">Two-Factor Authentication</div><div class="sec-desc">Secure your account</div><div class="sec-status warn">⚠ Not configured</div></div>
+          <div class="sec-item"><div class="sec-title">Fraud Detection</div><div class="sec-desc">ML-based protection</div><div class="sec-status warn">⚠ Not enabled</div></div>
+          <div class="sec-item"><div class="sec-title">PCI DSS Compliance</div><div class="sec-desc">Payment card standards</div><div class="sec-status warn">⚠ Pending setup</div></div>
+        </div></div></div>
+        <div class="card"><div class="card-head"><div><div class="card-title">Security Settings</div><div class="card-sub">Configure preferences</div></div></div><div class="card-body">
+          <div class="setting-row"><div><div class="setting-title">Enable Two-Factor Authentication</div><div class="setting-desc">Extra layer of security</div></div><button class="btn btn-blue">Enable 2FA</button></div>
+          <div class="setting-row"><div><div class="setting-title">Enable Fraud Detection</div><div class="setting-desc">Auto-detect fraud</div></div><div class="toggle" data-toggle></div></div>
+          <div class="setting-row"><div><div class="setting-title">IP Allowlist</div><div class="setting-desc">Restrict by IP</div></div><div class="toggle" data-toggle></div></div>
+          <div class="setting-row"><div><div class="setting-title">Login Notifications</div><div class="setting-desc">Notify on new logins</div></div><div class="toggle on" data-toggle></div></div>
+        </div></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="page" id="page-settings">
+        <div class="page-head"><div><div class="page-title">Settings</div><div class="page-sub">Configure your demo merchant account.</div></div></div>
+        <div class="grid-2">
+          <div class="card"><div class="card-head"><div><div class="card-title">Business Information</div><div class="card-sub">Shown on statements</div></div></div><div class="card-body">
+            <div class="field"><label>Legal Business Name</label><input type="text" placeholder="Your Company" /></div>
+            <div class="form-row"><div class="field"><label>Statement Descriptor</label><input type="text" placeholder="YOURCOMPANY*" maxlength="22" /></div><div class="field"><label>Support Email</label><input type="email" placeholder="support@company.com" /></div></div>
+            <div class="field"><label>Business Address</label><input type="text" placeholder="123 Business St" /></div>
+            <button class="btn btn-primary">Save Changes</button>
+          </div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Preferences</div><div class="card-sub">Notifications & defaults</div></div></div><div class="card-body">
+            <div class="setting-row"><div><div class="setting-title">Email Notifications</div><div class="setting-desc">Daily summaries</div></div><div class="toggle on" data-toggle></div></div>
+            <div class="setting-row"><div><div class="setting-title">SMS Alerts</div><div class="setting-desc">High-value alerts</div></div><div class="toggle" data-toggle></div></div>
+            <div class="setting-row"><div><div class="setting-title">Auto-capture Payments</div><div class="setting-desc">Capture on auth</div></div><div class="toggle on" data-toggle></div></div>
+            <div class="setting-row"><div><div class="setting-title">Default Currency</div><div class="setting-desc">For new transactions</div></div><select class="btn" style="padding:5px 9px"><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+          </div></div>
+        </div>
+      </div>
     </div>
+  </div>
+</div>
 
-    <!-- ── LOADING OVERLAY ── -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="spinner"></div>
-        <p id="loadingText">Authenticating...</p>
-    </div>
+<div class="modal" id="redirectModal"><div class="modal-content">
+  <div class="modal-title">Demo Link Created!</div>
+  <div class="modal-sub">Your mock link is ready. Highlight and copy the text below.</div>
+  <div class="link-box"><input type="text" id="modalLinkUrl" readonly /></div>
+  <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="closeModalBtn" style="flex:1">Close</button></div>
+</div></div>
 
-    <script>
-        // ══════════════════════════════════════════════
-        //  THE ONE AND ONLY VALID HASH PASSWORD
-        //  Change this value to set your own hash key
-        // ══════════════════════════════════════════════
-        const VALID_HASH = "7f3a9c2e1d8b4f6a0e5c8d2b9a1f4e7c";
+<div class="toast" id="toast"></div>
 
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-        }
+<style>@keyframes pulse{0%{transform:scale(.3);opacity:.8}100%{transform:scale(1.2);opacity:0}}</style>
 
-        function showLoading(text, duration, callback) {
-            const overlay = document.getElementById('loadingOverlay');
-            const textEl = document.getElementById('loadingText');
-            textEl.textContent = text;
-            overlay.classList.add('active');
+<script>
+  const state = {
+    testTx: [
+      {id:'demo_tx_001',card:'•••• 4242',brand:'visa',brandName:'Visa',amount:25.00,status:'success',date:'Dec 28, 15:30'},
+      {id:'demo_tx_002',card:'•••• 5555',brand:'mc',brandName:'Mastercard',amount:49.99,status:'success',date:'Dec 28, 16:45'}
+    ],
+    allTx: [],
+    links: [],
+    providers: [
+      {name:'Stripe',logo:'S',color:'#635bff',logoColor:'#fff',desc:'Global processor with extensive API',networks:['Visa','Mastercard','Amex','Discover','Apple Pay','Google Pay']},
+      {name:'Square',logo:'■',color:'#000',logoColor:'#fff',desc:'All-in-one payment & business',networks:['Visa','Mastercard','Amex','Discover','Cash App']},
+      {name:'PayPal',logo:'PP',color:'#003087',logoColor:'#fff',desc:'Trusted online payment platform',networks:['Visa','Mastercard','Amex','Discover','PayPal','Venmo']},
+      {name:'Adyen',logo:'A',color:'#0abf53',logoColor:'#fff',desc:'Enterprise global payments',networks:['Visa','Mastercard','Amex','Discover','UnionPay','iDEAL']},
+      {name:'Braintree',logo:'B',color:'#4b32b3',logoColor:'#fff',desc:"PayPal's dev-friendly platform",networks:['Visa','Mastercard','Amex','Discover','PayPal','Venmo']},
+      {name:'Authorize.net',logo:'AN',color:'#00a1e0',logoColor:'#fff',desc:'Established US gateway',networks:['Visa','Mastercard','Amex','Discover','eCheck']},
+      {name:'2Checkout',logo:'2C',color:'#f26522',logoColor:'#fff',desc:'Global digital commerce',networks:['Visa','Mastercard','Amex','PayPal','Apple Pay']},
+      {name:'Worldpay',logo:'W',color:'#e31837',logoColor:'#fff',desc:'Enterprise global processing',networks:['Visa','Mastercard','Amex','Discover','UnionPay','JCB']}
+    ]
+  };
+  state.allTx = [...state.testTx];
 
-            setTimeout(() => {
-                overlay.classList.remove('active');
-                if (callback) callback();
-            }, duration);
-        }
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
 
-        function clearError() {
-            const input = document.getElementById('passwordInput');
-            const msg = document.getElementById('errorMsg');
-            input.classList.remove('error');
-            msg.classList.remove('show');
-        }
+  function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
+  function brandChip(b,n){const l={visa:'VISA',mc:'MC',amex:'AMEX',disc:'DISC',other:'•••'};return `<span class="card-brand"><span class="brand-chip brand-${b}">${l[b]||'•••'}</span>${n}</span>`}
+  function statusBadge(s){const m={success:['badge-success','Successful'],pending:['badge-pending','Pending']};const[c,t]=m[s]||['badge-success',s];return `<span class="${c}">${t}</span>`}
+  function detectNet(n){const d=n.replace(/\s/g,'');if(/^4/.test(d))return{brand:'visa',name:'Visa',label:'VISA'};if(/^(5[1-5]|2(2[2-9][1-9]|[3-6]\d{2}|7[01]\d|720))/.test(d))return{brand:'mc',name:'Mastercard',label:'MC'};if(/^3[47]/.test(d))return{brand:'amex',name:'American Express',label:'AMEX'};if(/^(6011|65|64[4-9])/.test(d))return{brand:'disc',name:'Discover',label:'DISC'};if(d.length>0)return{brand:'other',name:'Other Network',label:'•••'};return null}
+  function fmtCard(v){return v.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()}
+  function randId(p,l=12){const c='abcdefghijklmnopqrstuvwxyz0123456789';let i=p;for(let x=0;x<l;x++)i+=c[Math.floor(Math.random()*c.length)];return i}
+  function fmtDate(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false})}
 
-        function showError() {
-            const input = document.getElementById('passwordInput');
-            const msg = document.getElementById('errorMsg');
-            input.classList.add('error');
-            msg.classList.add('show');
+  // Navigation
+  function goTo(id){$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===id));$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+  $$('.nav-item').forEach(n=>n.addEventListener('click',()=>goTo(n.dataset.page)));
+  $('#menuToggle').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
 
-            // Remove shake class after animation so it can re-trigger
-            setTimeout(() => {
-                input.classList.remove('error');
-            }, 500);
-        }
+  // Delegated clicks (Sanitized)
+  document.addEventListener('click',e=>{
+    const nav=e.target.closest('[data-nav]');if(nav){e.preventDefault();goTo(nav.dataset.nav);return}
+    const tog=e.target.closest('[data-toggle]');if(tog){tog.classList.toggle('on');return}
+    const prov=e.target.closest('[data-provider-idx]');if(prov){const p=state.providers[+prov.dataset.providerIdx];toast(`Demo: Connecting to ${p.name}...`);prov.classList.add('connected');setTimeout(()=>toast(`Demo: ${p.name} connected!`),1200);return}
+  });
 
-        // ── STEP 1: Login → validate hash → bypass auth → pitch ─
-        function handleLogin(e) {
-            e.preventDefault();
+  // Render tables
+  function renderTestTx(){const tb=$('#testTx');tb.innerHTML=state.testTx.map(t=>`<tr><td class="mono">${t.id}</td><td class="mono" style="color:var(--muted)">${t.card}</td><td>${brandChip(t.brand,t.brandName)}</td><td><strong>$${t.amount.toFixed(2)}</strong></td><td>${statusBadge(t.status)}</td><td style="color:var(--muted)">${t.date}</td></tr>`).join('')}
+  function renderAllTx(){const tb=$('#allTx');if(!state.allTx.length){tb.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--muted)">No transactions yet</td></tr>`;return}tb.innerHTML=state.allTx.map(t=>`<tr><td class="mono">${t.id}</td><td class="mono" style="color:var(--muted)">${t.card}</td><td>${brandChip(t.brand,t.brandName)}</td><td><strong>$${t.amount.toFixed(2)}</strong></td><td>${statusBadge(t.status)}</td><td style="color:var(--muted)">${t.date}</td></tr>`).join('')}
 
-            const enteredPassword = document.getElementById('passwordInput').value;
+  function renderLinks(){const c=$('#linksContainer');if(!state.links.length){c.innerHTML=`<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><div class="empty-state-title">No payment links yet</div><div>Create your first payment link above.</div></div>`;return}c.innerHTML=`<table><thead><tr><th>Link ID</th><th>Product</th><th>Amount</th><th>Created</th></tr></thead><tbody>${state.links.map(l=>`<tr><td class="mono">${l.id}</td><td>${l.name}</td><td><strong>${l.currency} ${l.amount.toFixed(2)}</strong></td><td style="color:var(--muted)">${l.created}</td></tr>`).join('')}</tbody></table>`}
 
-            // Clear any previous error
-            clearError();
+  function renderProviders(){$('#providersList').innerHTML=state.providers.map((p,i)=>`<div class="provider-card" data-provider-idx="${i}"><div class="provider-header"><div class="provider-logo" style="background:${p.color};color:${p.logoColor}">${p.logo}</div><div style="flex:1"><div class="provider-name">${p.name}</div><div class="provider-desc">${p.desc}</div></div></div><div class="provider-networks">${p.networks.map(n=>`<span class="network-tag">${n}</span>`).join('')}</div></div>`).join('')}
 
-            // ─ HASH VALIDATION CHECK ──
-            if (enteredPassword !== VALID_HASH) {
-                showError();
-                return false;
-            }
+  // Card preview
+  const cardInput=$('#cardNumber');
+  cardInput.addEventListener('input',e=>{const f=fmtCard(e.target.value);e.target.value=f;$('#previewNumber').textContent=f||'•••• •••• •••• ••••';const n=detectNet(f);if(n){$('#networkDetected').style.display='inline-flex';$('#networkChip').className='brand-chip brand-'+n.brand;$('#networkChip').textContent=n.label;$('#networkName').textContent=n.name+' detected';$('#previewBrand').textContent=n.label}else{$('#networkDetected').style.display='none';$('#previewBrand').textContent='CARD'}});
+  $('#cardExpiry').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v.length>=3)v=v.slice(0,2)+' / '+v.slice(2);e.target.value=v;$('#previewExpiry').textContent=v||'MM/YY'});
+  $('#cardName').addEventListener('input',e=>$('#previewName').textContent=(e.target.value||'YOUR NAME').toUpperCase());
 
-            // Password is correct — proceed with flow
-            showLoading('Hash verified. Bypassing authentication...', 1500, () => {
-                showLoading('Verifying access credentials...', 1200, () => {
-                    showPage('pitchPage');
-                });
-            });
+  // Process payment (Sanitized)
+  $('#processBtn').addEventListener('click',()=>{
+    const btn=$('#processBtn');if(btn.disabled)return;
+    const net=detectNet(cardInput.value);const amt=parseFloat($('#payAmount').value)||0;
+    const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Validating...';
+    setTimeout(()=>{
+      const id='demo_tx_'+Math.random().toString(36).slice(2,8).toUpperCase();
+      const tx={id,card:'•••• '+(cardInput.value.replace(/\s/g,'').slice(-4)||'0000'),brand:net?net.brand:'other',brandName:net?net.name:'Other',amount:amt,status:'success',date:fmtDate(new Date())};
+      state.allTx.unshift(tx);state.testTx.unshift(tx);renderAllTx();renderTestTx();
+      btn.innerHTML='✓ Validation Successful';btn.style.background='var(--success)';btn.style.borderColor='var(--success)';
+      setTimeout(()=>{btn.innerHTML=orig;btn.disabled=false;btn.style.background='';btn.style.borderColor='';cardInput.value='';$('#cardExpiry').value='';$('#cardCvc').value='';$('#cardName').value='';$('#previewNumber').textContent='•••• •••• •••• ••••';$('#previewName').textContent='YOUR NAME';$('#previewExpiry').textContent='MM/YY';$('#previewBrand').textContent='CARD';$('#networkDetected').style.display='none';toast(`Demo validation successful · ${id}`)},1500)
+    },1200)
+  });
 
-            return false;
-        }
+  // Create link (Sanitized - no auto-clipboard)
+  $('#createLinkBtn').addEventListener('click',()=>{
+    const name=$('#linkName').value.trim()||'Payment';const amt=parseFloat($('#linkAmount').value)||0;const cur=$('#linkCurrency').value.split(' — ')[0];
+    const id=randId('demo_pl_');const url=`https://demo.meridian.io/s/${id}`;
+    state.links.push({id,name,amount:amt,currency:cur,url,created:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})});
+    renderLinks();$('#modalLinkUrl').value=url;$('#redirectModal').classList.add('show');
+    $('#linkName').value='';$('#linkAmount').value=''
+  });
 
-        // ── STEP 2: Pitch → attempt access → blocked page ──
-        function handleAccess() {
-            showLoading('Establishing secure connection...', 1500, () => {
-                showLoading('Checking pay-access subscription...', 1200, () => {
-                    showLoading('Encryption handshake in progress...', 1000, () => {
-                        showPage('blockedPage');
-                    });
-                });
-            });
-        }
+  $('#closeModalBtn').addEventListener('click',()=>$('#redirectModal').classList.remove('show'));
+  $('#redirectModal').addEventListener('click',e=>{if(e.target.id==='redirectModal')$('#redirectModal').classList.remove('show')});
 
-        // Clear error when user starts typing again
-        document.getElementById('passwordInput').addEventListener('input', function() {
-            clearError();
-        });
-    </script>
+  // Generate keys (Sanitized - uses "demo" prefix)
+  $('#generateKeysBtn').addEventListener('click',()=>{
+    const pk='demo_public_'+randId('',16);
+    const sk='demo_sandbox_'+randId('',16);
+    $('#apiKeysContainer').innerHTML=`<div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;display:flex;align-items:center;gap:10px"><div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;min-width:90px">Public</div><div style="flex:1;font-family:'SF Mono',monospace;font-size:12px;user-select:all">${pk}</div></div><div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;gap:10px"><div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;min-width:90px">Sandbox</div><div style="flex:1;font-family:'SF Mono',monospace;font-size:12px;user-select:all">${sk}</div></div><div style="margin-top:8px;font-size:11px;color:var(--muted)">* Highlight text above to copy. These are mock keys for local testing only.</div>`;
+    toast('Demo keys generated')
+  });
 
+  renderTestTx();renderAllTx();renderLinks();renderProviders();
+</script>
 </body>
 </html>
