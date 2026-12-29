@@ -160,7 +160,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-logo">M</div>
-      <div><div class="brand-name">Meridian Pay</div><div class="brand-sub">Demo Setup Console</div></div>
+      <div><div class="brand-name">Custom Pay</div><div class="brand-sub">Demo Setup Console</div></div>
     </div>
     <div class="nav-title">Setup</div>
     <div class="nav-item active" data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Getting Started</div>
@@ -192,7 +192,7 @@
     <div class="content">
       <!-- DASHBOARD -->
       <div class="page active" id="page-dashboard">
-        <div class="page-head"><div><div class="page-title">Welcome to Meridian Pay Demo</div><div class="page-sub">This is a safe, local mockup. Follow the steps below to explore the interface.</div></div></div>
+        <div class="page-head"><div><div class="page-title">Welcome to Custom pay</div><div class="page-sub">This is a safe, local mockup. Follow the steps below to explore the interface.</div></div></div>
         <div class="stat-grid">
           <div class="stat"><div class="stat-label">Setup Progress</div><div class="stat-value">0%</div><div class="stat-trend">Explore the demo steps</div></div>
           <div class="stat"><div class="stat-label">Connected Providers</div><div class="stat-value">0</div><div class="stat-trend">None connected yet</div></div>
@@ -415,7 +415,7 @@
   // Create link (Sanitized - no auto-clipboard)
   $('#createLinkBtn').addEventListener('click',()=>{
     const name=$('#linkName').value.trim()||'Payment';const amt=parseFloat($('#linkAmount').value)||0;const cur=$('#linkCurrency').value.split(' — ')[0];
-    const id=randId('demo_pl_');const url=`https://demo.meridian.io/s/${id}`;
+    const id=randId('demo_pl_');const url=`https://custompay.io/s/${id}`;
     state.links.push({id,name,amount:amt,currency:cur,url,created:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})});
     renderLinks();$('#modalLinkUrl').value=url;$('#redirectModal').classList.add('show');
     $('#linkName').value='';$('#linkAmount').value=''
